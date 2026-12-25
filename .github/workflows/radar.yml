@@ -30,6 +30,7 @@ jobs:
         run: python scraper.py
 
       - name: Commit updated seen_tournaments.json
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "IST Radar Bot"
           git config user.email "actions@github.com"
