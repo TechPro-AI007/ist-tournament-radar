@@ -63,8 +63,13 @@ def clean_html(raw: str) -> str:
 def fetch_candidates():
     candidates = []
     for query in SEARCH_QUERIES:
+        scoped_query = (
+            query
+            if ("when:" in query or "after:" in query)
+            else f"{query} when:7d"
+        )
         rss_url = (
-            f"https://news.google.com/rss/search?q={quote_plus(query)}"
+            f"https://news.google.com/rss/search?q={quote_plus(scoped_query)}"
             "&hl=en-IN&gl=IN&ceid=IN:en"
         )
         feed = feedparser.parse(rss_url)
